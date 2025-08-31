@@ -1,0 +1,104 @@
+/* very simple css, not perfect on purpose */
+
+:root { --bg:#f6f7fb; --ink:#222; --muted:#666; --accent:#4f8ef7; }
+
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.wrapPage{
+  padding:16px;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.muted{ color:#777; font-size:12px; }
+
+/* card */
+#profCard{
+  background:#fff;
+  border:1px solid #e5e5e5;
+  border-radius:10px;
+  padding:14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  display:flex;                /* mobile: column */
+  gap:14px;
+  flex-direction: column;
+}
+
+/* picture */
+.pfpBox{
+  width:140px;
+  height:140px;
+  border-radius:100%;
+  overflow:hidden;
+  border:2px solid #ddd;
+  align-self:center;
+}
+.pfpBox img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* text side */
+.txtZone{
+  display:flex;
+  flex-direction: column;
+  gap:8px;
+}
+.nameX{ font-size:1.4rem; font-weight:bold; }
+.titleX{ color:var(--muted); margin-top:-2px; }
+.bioX{ line-height:1.4; }
+
+/* little chips */
+.chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.chip{
+  border:1px solid #ddd;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:12px;
+  color:#333;
+}
+
+/* controls */
+.controlsArea{
+  margin-top:10px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.controlsArea input[type="text"]{
+  padding:6px 8px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  min-width:160px;
+}
+.btn{
+  border:1px solid #cbd5e1;
+  background:#fff;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn:hover{ background:#f1f5ff; }
+.floatLbl{ display:flex; align-items:center; gap:6px; }
+
+.sideStuff{ margin-top:6px; font-size:14px; color:#333; }
+.sideStuff b{ color:var(--accent); }
+
+/* optional float version (old-school) */
+.floaty .pfpBox{
+  float:left;
+  margin:0 12px 8px 0;
+  align-self:flex-start;
+}
+
+/* bigger screens: side-by-side */
+@media (min-width: 700px){
+  #profCard{
+    flex-direction: row;
+    align-items: center;
+  }
+  .txtZone{ flex:1; }
+  .rightCol{ min-width:220px; }
+}
